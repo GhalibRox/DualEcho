@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="DualEcho — two Echo speakers, one perfectly timed sound">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#191C22"/>
+      <stop offset="1" stop-color="#0A0B0E"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#18B8FF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#18B8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6A4DFF" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#6A4DFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00D2C8" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#00D2C8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#35D6FF"/>
+      <stop offset="1" stop-color="#7C6BFF"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#2A7BFF"/>
+      <stop offset="1" stop-color="#35D6FF"/>
+    </linearGradient>
+    <clipPath id="round"><rect width="1280" height="420" rx="28"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="1280" height="420" fill="url(#bg)"/>
+    <ellipse cx="210" cy="60" rx="460" ry="330" fill="url(#glowA)"/>
+    <ellipse cx="1090" cy="120" rx="460" ry="340" fill="url(#glowB)"/>
+    <ellipse cx="640" cy="470" rx="520" ry="260" fill="url(#glowC)"/>
+
+    <!-- sound bars, left and right -->
+    <g fill="url(#bar)" opacity="0.9">
+      <rect x="70"  y="286" width="8" height="34" rx="4"/>
+      <rect x="90"  y="262" width="8" height="58" rx="4"/>
+      <rect x="110" y="238" width="8" height="82" rx="4"/>
+      <rect x="130" y="270" width="8" height="50" rx="4"/>
+      <rect x="150" y="214" width="8" height="106" rx="4"/>
+      <rect x="170" y="250" width="8" height="70" rx="4"/>
+      <rect x="190" y="282" width="8" height="38" rx="4"/>
+      <rect x="210" y="258" width="8" height="62" rx="4"/>
+      <rect x="230" y="294" width="8" height="26" rx="4"/>
+
+      <rect x="1042" y="294" width="8" height="26" rx="4"/>
+      <rect x="1062" y="258" width="8" height="62" rx="4"/>
+      <rect x="1082" y="282" width="8" height="38" rx="4"/>
+      <rect x="1102" y="250" width="8" height="70" rx="4"/>
+      <rect x="1122" y="214" width="8" height="106" rx="4"/>
+      <rect x="1142" y="270" width="8" height="50" rx="4"/>
+      <rect x="1162" y="238" width="8" height="82" rx="4"/>
+      <rect x="1182" y="262" width="8" height="58" rx="4"/>
+      <rect x="1202" y="286" width="8" height="34" rx="4"/>
+    </g>
+
+    <!-- logo: two linked rings -->
+    <g fill="none" stroke-width="13">
+      <circle cx="596" cy="112" r="46" stroke="#35D6FF"/>
+      <circle cx="684" cy="112" r="46" stroke="#6A7BFF"/>
+    </g>
+
+    <text x="640" y="252" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="url(#title)" letter-spacing="-2">DualEcho</text>
+    <text x="640" y="306" text-anchor="middle" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="27" fill="#FFFFFF" fill-opacity="0.86">Two Echo speakers. One perfectly timed sound.</text>
+
+    <!-- pills -->
+    <g font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif" font-size="16" fill="#FFFFFF" fill-opacity="0.82" text-anchor="middle">
+      <rect x="352" y="340" width="170" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="437" y="365">Bluetooth · Windows</text>
+      <rect x="538" y="340" width="204" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="640" y="365">Synced to within 0.05 ms</text>
+      <rect x="758" y="340" width="170" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+      <text x="843" y="365">True stereo pair</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+# Built program and release packages (published under Releases instead)
+DualEcho.exe
+dist/
+
+# Per-machine settings and logs written by the app
+DualEcho.settings.txt
+DualEcho.error.log
