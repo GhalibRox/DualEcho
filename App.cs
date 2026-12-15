@@ -1791,20 +1791,56 @@ namespace DualEcho
 
         // ------------------------------------------------------------ tray and lifetime
 
-        void BuildTray()
+        // The logo: two linked rings on a dark disc, drawn at any size.
+        static System.Drawing.Bitmap Logo(int size)
         {
-            System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(32, 32);
+            float k = size / 32f;
+            System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(size, size, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
             using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp))
             {
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
                 g.Clear(System.Drawing.Color.Transparent);
                 using (System.Drawing.Brush b = new System.Drawing.SolidBrush(System.Drawing.Color.FromArgb(0x15, 0x18, 0x1D)))
-                    g.FillEllipse(b, 0, 0, 31, 31);
-                using (System.Drawing.Pen p = new System.Drawing.Pen(System.Drawing.Color.FromArgb(0x35, 0xD6, 0xFF), 3f))
-                    g.DrawEllipse(p, 5, 9, 14, 14);
-                using (System.Drawing.Pen p = new System.Drawing.Pen(System.Drawing.Color.FromArgb(0x6A, 0x7B, 0xFF), 3f))
-                    g.DrawEllipse(p, 13, 9, 14, 14);
+                    g.FillEllipse(b, 0, 0, 31 * k, 31 * k);
+                using (System.Drawing.Pen p = new System.Drawing.Pen(System.Drawing.Color.FromArgb(0x35, 0xD6, 0xFF), 3f * k))
+                    g.DrawEllipse(p, 5 * k, 9 * k, 14 * k, 14 * k);
+                using (System.Drawing.Pen p = new System.Drawing.Pen(System.Drawing.Color.FromArgb(0x6A, 0x7B, 0xFF), 3f * k))
+                    g.DrawEllipse(p, 13 * k, 9 * k, 14 * k, 14 * k);
             }
+            return bmp;
+        }
+
+        // Developer aid: "--icon DualEcho.ico" writes the logo as an icon file, which build.ps1 puts into the exe.
+        public static void WriteIcon(string path)
+        {
+            int[] sizes = { 16, 24, 32, 48, 64, 256 };
+            List<byte[]> pictures = new List<byte[]>();
+            foreach (int size in sizes)
+                using (System.Drawing.Bitmap bmp = Logo(size))
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    bmp.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+                    pictures.Add(ms.ToArray());
+                }
+            using (BinaryWriter w = new BinaryWriter(File.Create(path)))
+            {
+                w.Write((short)0); w.Write((short)1); w.Write((short)sizes.Length);
+                int at = 6 + 16 * sizes.Length;
+                for (int i = 0; i < sizes.Length; i++)
+                {
+                    w.Write((byte)(sizes[i] == 256 ? 0 : sizes[i])); w.Write((byte)(sizes[i] == 256 ? 0 : sizes[i]));
+                    w.Write((byte)0); w.Write((byte)0); w.Write((short)1); w.Write((short)32);
+                    w.Write(pictures[i].Length); w.Write(at);
+                    at += pictures[i].Length;
+                }
+                foreach (byte[] p in pictures) w.Write(p);
+            }
+        }
+
+        void BuildTray()
+        {
+            System.Drawing.Bitmap bmp = Logo(32);
             IntPtr hicon = bmp.GetHicon();
             win.Icon = Imaging.CreateBitmapSourceFromHIcon(hicon, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
 
@@ -1989,6 +2025,7 @@ namespace DualEcho
             {
                 if (args.Length == 2 && args[0] == "--probe") { RunProbe(args[1]); return; }
                 if (args.Length == 2 && args[0] == "--status") { RunStatus(args[1]); return; }
+                if (args.Length == 2 && args[0] == "--icon") { Controller.WriteIcon(args[1]); return; }
                 if (args.Length == 1 && args[0] == "--quit")
                 {
                     // Asks the copy that is already running to close, the same way its Exit does.
